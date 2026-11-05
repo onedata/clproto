@@ -14,7 +14,8 @@ import "common_messages.proto";
 enum FileType {
     REG = 1; // regular file
     DIR = 2; // directory
-    LNK = 3; // symbolic link
+    LNK = 3; // hard link
+    SYMLNK = 4; // symbolic link
 }
 
 enum HelperMode {
@@ -31,17 +32,112 @@ message FuseRequest {
         CreateStorageTestFile create_storage_test_file = 3;
         VerifyStorageTestFile verify_storage_test_file = 4;
         FileRequest file_request = 5;
+        GetFSStats get_fs_stats = 6;
+        MultipartUploadRequest multipart_upload_request = 7;
     }
+}
+
+message MultipartUploadRequest {
+    oneof multipart_request {
+        CreateMultipartUpload create_multipart_upload = 1;
+        UploadMultipartPart upload_multipart_part = 2;
+        ListMultipartParts list_multipart_parts = 3;
+        AbortMultipartUpload abort_multipart_upload = 4;
+        CompleteMultipartUpload complete_multipart_upload = 5;
+        ListMultipartUploads list_multipart_uploads = 6;
+    }
+}
+
+message MultipartUpload {
+    required bytes multipart_upload_id = 1;
+    required bytes path = 2;
+    required uint64 creation_time = 3;
+}
+
+message MultipartUploads {
+    repeated MultipartUpload uploads = 1;
+    optional bool is_last = 2;
+    optional bytes next_page_token = 3;
+}
+
+// Sender: Oneclient
+// Response: MultipartUploads
+// Returns the list of ongoing multipart uploads of current user in specific space.
+// The results must be paged and ordered by key path and then creation time (multiple uploads can exist for
+// the same path).
+// This does not include uploads which are already aborted or completed.
+message ListMultipartUploads {
+    required bytes space_id = 1;
+    optional uint32 limit = 2; // default 1000
+    optional bytes index_token = 3;
+}
+
+// Sender: Oneclient
+// Response: MultipartUpload
+// Creates a record in the database representing a new multipart upload for specific space and path.
+// Multiple multipart uploads can exist for the same path.
+message CreateMultipartUpload {
+    required bytes space_id = 1;
+    required bytes path = 2;
+}
+
+message MultipartPart {
+    required uint32 number = 1;
+    required uint64 size = 2;
+    required bytes etag = 3;
+    required uint64 last_modified = 4;
+}
+
+message MultipartParts {
+    repeated MultipartPart parts = 1;
+    optional bool is_last = 2;
+}
+
+// Sender: Oneclient
+// Response: Status[ok]
+// Registers a new multipart upload part in the database. If the part with the same number is already registered
+// under the same multipart upload id, it must be overriden by this message.
+// Returns EINVAL if the multipart_upload_id is invalid or multipart upload is already completed or canceled.
+message UploadMultipartPart {
+    required bytes multipart_upload_id = 1;
+    required MultipartPart part = 2;
+}
+
+// Sender: Oneclient
+// Response: MultipartParts
+// Returns EINVAL if the multipart_upload_id is invalid or multipart upload is already completed or canceled.
+message ListMultipartParts {
+    required bytes multipart_upload_id = 1;
+    optional int32 limit = 2; // default 1000
+    optional int64 part_marker = 3;
+}
+
+// Sender: Oneclient
+// Response: Status
+// Returns EINVAL if the multipart_upload_id is invalid or multipart upload is already completed or canceled.
+message CompleteMultipartUpload {
+    required bytes multipart_upload_id = 1;
+}
+
+// Sender: Oneclient
+// Response: Status
+// Returns EINVAL if the multipart_upload_id is invalid or multipart upload is already completed or canceled.
+message AbortMultipartUpload {
+    required bytes multipart_upload_id = 1;
 }
 
 message ResolveGuid {
     required bytes path = 1;
 }
 
+message GetFSStats {
+    required bytes file_id = 1;
+}
+
 message GetHelperParams {
     required bytes storage_id       = 1;
     required bytes space_id         = 2;
-    optional HelperMode helper_mode = 3 [default = AUTO];
+    optional HelperMode helper_mode = 3;
 }
 
 message CreateStorageTestFile {
@@ -59,54 +155,71 @@ message VerifyStorageTestFile {
 // Generic FUSE client file request
 message FileRequest {
     required bytes context_guid = 1;
-    optional bool extended_direct_io = 2 [default = false];
 
     oneof file_request { // list of all FUSE client file requests
-        GetFileAttr get_file_attr = 3;
-        GetChildAttr get_child_attr = 4;
-        GetFileChildren get_file_children = 5;
-        CreateDir create_dir = 6;
-        DeleteFile delete_file = 7;
-        UpdateTimes update_times = 8;
-        ChangeMode change_mode = 9;
-        Rename rename = 10;
-        CreateFile create_file = 11;
-        MakeFile make_file = 12;
-        OpenFile open_file = 13;
-        GetFileLocation get_file_location = 14;
-        Release release = 15;
-        Truncate truncate = 16;
-        SynchronizeBlock synchronize_block = 17;
-        SynchronizeBlockAndComputeChecksum synchronize_block_and_compute_checksum = 18;
-        GetXattr get_xattr = 19;
-        SetXattr set_xattr = 20;
-        RemoveXattr remove_xattr = 21;
-        ListXattr list_xattr = 22;
-        FSync fsync = 23;
-        GetFileChildrenAttrs get_file_children_attrs = 24;
-        StorageFileCreated storage_file_created = 25;
-        OpenFileWithExtendedInfo open_file_with_extended_info = 26;
-        BlockSynchronizationRequest block_synchronization_request = 27;
+        GetFileAttr get_file_attr = 2;
+        GetChildAttr get_child_attr = 3;
+        GetFileChildren get_file_children = 4;
+        CreateDir create_dir = 5;
+        DeleteFile delete_file = 6;
+        UpdateTimes update_times = 7;
+        ChangeMode change_mode = 8;
+        Rename rename = 9;
+        CreateFile create_file = 10;
+        MakeFile make_file = 11;
+        OpenFile open_file = 12;
+        GetFileLocation get_file_location = 13;
+        Release release = 14;
+        Truncate truncate = 15;
+        SynchronizeBlock synchronize_block = 16;
+        SynchronizeBlockAndComputeChecksum synchronize_block_and_compute_checksum = 17;
+        GetXattr get_xattr = 18;
+        SetXattr set_xattr = 19;
+        RemoveXattr remove_xattr = 20;
+        ListXattr list_xattr = 21;
+        FSync fsync = 22;
+        GetFileChildrenAttrs get_file_children_attrs = 23;
+        StorageFileCreated storage_file_created = 24;
+        OpenFileWithExtendedInfo open_file_with_extended_info = 25;
+        BlockSynchronizationRequest block_synchronization_request = 26;
+        MakeLink make_link = 27;
+        MakeSymlink make_symlink = 28;
+        ReadSymlink read_symlink = 29;
+        GetFileAttrByPath get_file_attr_by_path = 30;
+        CreatePath create_path = 31;
+        ReportFileWritten file_written_range = 32;
+        ReportFileRead file_read_range = 33;
+        ListFilesRecursively list_files_recursively = 34;
     }
 }
 
 message GetFileAttr {
+    optional bool include_replication_status = 1;
+    optional bool include_link_count = 2;
+    repeated bytes xattrs = 3;
 }
 
 message GetChildAttr {
     required bytes name = 1;
+    optional bool include_replication_status = 2;
+    optional bool include_link_count = 3;
+    repeated bytes xattrs = 4;
 }
 
 message GetFileChildren {
     required int32 offset = 1;
     required int32 size = 2;
     optional bytes index_token = 3;
+    optional bytes index_startid = 4;
 }
 
 message GetFileChildrenAttrs {
     required int32 offset = 1;
     required int32 size = 2;
     optional bytes index_token = 3;
+    optional bool include_replication_status = 4;
+    optional bool include_link_count = 5;
+    repeated bytes xattrs = 6;
 }
 
 message CreateDir {
@@ -115,17 +228,17 @@ message CreateDir {
 }
 
 message DeleteFile {
-    optional bool  silent = 1 [default = false];
+    optional bool  silent = 1;
 }
 
 message UpdateTimes {
-    optional int64 atime = 1 [default = -1];
-    optional int64 mtime = 2 [default = -1];
-    optional int64 ctime = 3 [default = -1];
+    optional uint64 atime = 1;
+    optional uint64 mtime = 2;
+    optional uint64 ctime = 3;
 }
 
 message ChangeMode {
-    required int32 mode = 1;
+    required uint32 mode = 1;
 }
 
 message Rename {
@@ -136,7 +249,7 @@ message Rename {
 message CreateFile {
     required bytes name = 1;
     required uint32 mode = 2;
-    required OpenFlag flag = 3 [default = READ_WRITE];
+    required OpenFlag flag = 3;
 }
 
 message MakeFile {
@@ -145,11 +258,11 @@ message MakeFile {
 }
 
 message OpenFile {
-    required OpenFlag flag = 1 [default = READ_WRITE];
+    required OpenFlag flag = 1;
 }
 
 message OpenFileWithExtendedInfo {
-    required OpenFlag flag = 1 [default = READ_WRITE];
+    required OpenFlag flag = 1;
 }
 
 message GetFileLocation {
@@ -160,25 +273,25 @@ message Release {
 }
 
 message Truncate {
-    required int64 size = 1;
+    required uint64 size = 1;
 }
 
 message SynchronizeBlock {
     required FileBlock block    = 1;
-    optional bool      prefetch = 2 [default = true];
-    optional int32     priority = 3 [default = 32];
+    optional bool      prefetch = 2;
+    optional int32     priority = 3;
 }
 
 message SynchronizeBlockAndComputeChecksum {
     required FileBlock block = 1;
-    optional bool      prefetch = 2 [default = true];
-    optional int32     priority = 3 [default = 32];
+    optional bool      prefetch = 2;
+    optional int32     priority = 3;
 }
 
 message BlockSynchronizationRequest {
     required FileBlock block    = 1;
-    optional bool      prefetch = 2 [default = true];
-    optional int32     priority = 3 [default = 32];
+    optional bool      prefetch = 2;
+    optional int32     priority = 3;
 }
 
 message Xattr {
@@ -188,13 +301,13 @@ message Xattr {
 
 message GetXattr {
     required bytes name = 1;
-    optional bool inherited = 2 [default = false];
+    optional bool inherited = 2;
 }
 
 message SetXattr {
     required Xattr xattr = 1;
-    optional bool create = 2 [default = false];
-    optional bool replace = 3 [default = false];
+    optional bool create = 2;
+    optional bool replace = 3;
 }
 
 message RemoveXattr {
@@ -202,16 +315,29 @@ message RemoveXattr {
 }
 
 message ListXattr {
-    optional bool inherited = 1 [default = false];
-    optional bool show_internal = 2 [default = true];
+    optional bool inherited = 1;
+    optional bool show_internal = 2;
 }
 
 message FSync {
-    optional bool data_only = 1 [default = false];
+    optional bool data_only = 1;
     optional bytes handle_id = 2;
 }
 
 message StorageFileCreated {
+}
+
+message MakeLink {
+    required bytes target_parent_uuid = 1;
+    required bytes target_name = 2;
+}
+
+message MakeSymlink {
+    required bytes target_name = 1;
+    required bytes link = 2;
+}
+
+message ReadSymlink {
 }
 
 // Generic FUSE client response
@@ -235,24 +361,34 @@ message FuseResponse {
         FileChildrenAttrs file_children_attrs = 15;
         FileLocationChanged file_location_changed = 16;
         FileOpenedExtended file_opened_extended = 17;
+        FSStats fs_stats = 18;
+        Symlink symlink = 19;
+        MultipartParts multipart_parts = 20;
+        MultipartUpload multipart_upload = 21;
+        MultipartUploads multipart_uploads = 22;
+        FileList files_list = 23;
     }
 }
 
 message FileAttr {
     required bytes uuid = 1;
     required bytes name = 2;
-    required int32 mode = 3;
-    required int32 uid = 4;
-    required int32 gid = 5;
-    required int64 atime = 6;
-    required int64 mtime = 7;
-    required int64 ctime = 8;
+    required uint32 mode = 3;
+    required uint32 uid = 4;
+    required uint32 gid = 5;
+    required uint64 atime = 6;
+    required uint64 mtime = 7;
+    required uint64 ctime = 8;
     required FileType type = 9;
-    optional int64 size = 10 [default = 0];
+    optional uint64 size = 10;
     repeated bytes shares = 11;
     required bytes provider_id = 12;
     required bytes owner_id = 13;
     optional bytes parent_uuid = 14;
+    optional bool fully_replicated = 15;
+    optional uint32 nlink = 16;
+    required bytes index = 17;
+    repeated Xattr xattrs = 18;
 }
 
 message FileChildren {
@@ -308,7 +444,6 @@ message HelperArg {
 message HelperParams {
     required bytes helper_name = 1;
     repeated HelperArg helper_args = 2;
-    optional bool extended_direct_io = 3 [default = false];
 }
 
 message StorageTestFile {
@@ -336,3 +471,72 @@ message Uuid {
 message XattrList {
     repeated bytes names = 1;
 }
+
+message StorageStats {
+    required bytes storage_id = 1;
+    required uint64 size = 2;
+    required uint64 occupied = 3;
+}
+
+message FSStats {
+    required bytes space_id = 1;
+    repeated StorageStats storage_stats = 2;
+}
+
+message Symlink {
+    required bytes link = 1;
+}
+
+// Sender: Oneclient
+// Response: FileAttr
+// Returns attr of the file pointed by the path relative to space or directory determined by context_guid
+// or error if path does not exist
+message GetFileAttrByPath {
+    required bytes path = 1;
+    repeated bytes xattrs = 2;
+}
+
+// Sender: Oneclient
+// Response: FileAttr
+// If path already exists, it returns the FileAttr of the last directory on the path
+// If path already exists and points to a file, returns ENOTDIR
+// If path doesn't exist, it creates all directories necessary and returns new FileAttr
+message CreatePath {
+    required bytes path = 1;
+}
+
+// Sender: Oneclient
+// Response: Status[ok]
+// Updates the file location - if necessary - of a file identified by context_guid
+message ReportFileWritten {
+    required uint64 offset = 1;
+    required uint64 size = 2;
+}
+
+// Sender: Oneclient
+// Response: Status[ok]
+// Updates the read map of a file identified by context_guid
+message ReportFileRead {
+    required uint64 offset = 1;
+    required uint64 size = 2;
+}
+
+message FileList {
+    repeated FileAttr files = 1;
+    optional bool is_last = 2;
+    optional bytes next_page_token = 3;
+}
+
+// Sender: Oneclient
+// Response: FileList
+// Recursively lists non-directory files (i.e regular files, symbolic links and hardlinks) in directory specified by context_guid (listing root).
+// Files are listed in lexicographical order by their paths, which are relative to the listing root directory (context_guid).
+message ListFilesRecursively {
+    optional bytes token = 1;
+    optional bytes start_after = 2;
+    optional bytes prefix = 3;
+    optional uint32 limit = 4;
+    optional bool include_dirs = 5;
+    repeated bytes xattrs = 6;
+}
+
