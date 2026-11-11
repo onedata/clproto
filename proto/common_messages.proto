@@ -1,7 +1,7 @@
 /**
  * Common messages used in other protocol files.
  * @author Krzysztof Trzepla
- * @copyright (C) 2015 ACK CYFRONET AGH
+ * @copyright (C) 2015 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -90,7 +90,64 @@ message Status {
         eloop           = 77;
         eoverflow       = 78;
         eprototype      = 79;
-        enoattr         = 80;
+        eadv            = 81;
+        ebade           = 82;
+        ebadfd          = 83;
+        ebadr           = 84;
+        ebadrqc         = 85;
+        ebadslt         = 86;
+        ebfont          = 87;
+        echrng          = 88;
+        ecomm           = 89;
+        edotdot         = 90;
+        edquot          = 91;
+        ehostdown       = 92;
+        ehwpoison       = 93;
+        eisnam          = 94;
+        ekeyexpired     = 95;
+        ekeyrejected    = 96;
+        ekeyrevoked     = 97;
+        el2hlt          = 98;
+        el2nsync        = 99;
+        el3hlt          = 100;
+        el3rst          = 101;
+        elibacc         = 102;
+        elibbad         = 103;
+        elibexec        = 104;
+        elibmax         = 105;
+        elibscn         = 106;
+        elnrng          = 107;
+        emediumtype     = 108;
+        emultihop       = 109;
+        enavail         = 110;
+        enoano          = 111;
+        enocsi          = 112;
+        enokey          = 113;
+        enomedium       = 114;
+        enonet          = 115;
+        enopkg          = 116;
+        enotblk         = 117;
+        enotnam         = 118;
+        enotuniq        = 119;
+        epfnosupport    = 120;
+        eremchg         = 121;
+        eremote         = 122;
+        eremoteio       = 123;
+        erestart        = 124;
+        erfkill         = 125;
+        eshutdown       = 126;
+        esocktnosupport = 127;
+        esrmnt          = 128;
+        estale          = 129;
+        estrpipe        = 130;
+        etoomanyrefs    = 131;
+        euclean         = 132;
+        eunatch         = 133;
+        eusers          = 134;
+        exfull          = 135;
+
+        reserved 80;
+        reserved "enoattr";
     }
 
     required Code  code        = 1; // exit code
