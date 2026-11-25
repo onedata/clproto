@@ -1,7 +1,7 @@
 /**
  * Communication protocol used by remote datastore driver.
  * @author Lukasz Opiola
- * @copyright (C) 2018 ACK CYFRONET AGH
+ * @copyright (C) 2018 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -9,19 +9,10 @@
 syntax = "proto2";
 package one.clproto;
 
-import "common_messages.proto";
-
 message GenerateRTransferConnSecret {
     required bytes secret = 1;
 }
 
 message RTransferConnSecret {
     required bytes secret = 1;
-}
-
-message GetRTransferNodesIPs {
-}
-
-message RTransferNodesIPs {
-    repeated IpAndPort nodes = 1;
 }
