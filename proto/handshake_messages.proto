@@ -41,11 +41,15 @@ message ClientHandshakeRequest {
     optional bytes session_id                              = 1;
     optional Macaroon macaroon                             = 2;
     required bytes version                                 = 3;
-    repeated bytes compatible_oneprovider_versions         = 4;
     required SessionMode session_mode                      = 5;
     optional ClientType client_type                        = 6; // default ONECLIENT
     repeated ClientOption client_options                   = 7;
     repeated ClientSystemProperty client_system_properties = 8;
+
+    // The numbers of this message never move, so that a client of any
+    // version is decoded far enough to be refused by its version.
+    reserved 4;
+    reserved "compatible_oneprovider_versions";
 }
 
 message ProviderHandshakeRequest {
