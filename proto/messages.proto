@@ -63,19 +63,18 @@ message ClientMessage {
         ProxyIORequest              proxyio_request                = 19;
 
         // dbsync_messages.proto
-        DBSyncRequest               dbsync_request                 = 20;
-        DBSyncMessage               dbsync_message                 = 21;
+        DBSyncMessage               dbsync_message                 = 20;
 
         // remote_driver_messages.proto
-        GetRemoteDocument           get_remote_document            = 22;
+        GetRemoteDocument           get_remote_document            = 21;
 
         // rtransfer_messages.proto
-        GenerateRTransferConnSecret generate_rtransfer_conn_secret = 23;
-        GetRTransferNodesIPs        get_rtransfer_nodes_ips        = 24;
-        CloseSession                close_session                  = 25;
+        GenerateRTransferConnSecret generate_rtransfer_conn_secret = 22;
+        GetRTransferNodesIPs        get_rtransfer_nodes_ips        = 23;
+        CloseSession                close_session                  = 24;
 
         // provider_rpc_messages.proto
-        ProviderRpcCall             provider_rpc_call              = 26;
+        ProviderRpcCall             provider_rpc_call              = 25;
     }
 }
 
