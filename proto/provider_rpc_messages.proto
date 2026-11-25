@@ -81,7 +81,7 @@ message StorageRegDistributionGetResult {
 }
 
 message ProviderRegDistributionGetResult {
-    required uint64 logical_size = 1;
+    required uint64 virtual_size = 1;
     repeated StorageRegDistributionGetResult distribution_per_storage = 2;
 }
 
