@@ -151,7 +151,10 @@ message Status {
     }
 
     required Code  code        = 1; // exit code
-    optional bytes description = 2; // optional error description
+    // The error as JSON, which Oneprovider sets whenever the code isn't ok:
+    // the error that failed the request or, when there is only the code, the
+    // POSIX error of that code. The error's own errno may differ from the code.
+    optional bytes description = 2;
 }
 
 message FileBlock {
