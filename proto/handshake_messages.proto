@@ -1,7 +1,7 @@
 /**
  * Communication protocol used to obtain client session.
  * @author Tomasz Lichon
- * @copyright (C) 2015 ACK CYFRONET AGH
+ * @copyright (C) 2015 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -58,8 +58,7 @@ message HandshakeResponse {
 }
 
 message Macaroon {
-    required bytes macaroon        = 1;
-    repeated bytes disch_macaroons = 2;
+    required bytes macaroon = 1;
 }
 
 message ClientOption {
