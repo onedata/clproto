@@ -11,13 +11,13 @@ package one.clproto;
 
 message DBSyncMessage {
     oneof message_body {
-        TreeBroadcast2  tree_broadcast  = 1;
-        ChangesBatch    changes_batch   = 2;
-        ChangesRequest2 changes_request = 3;
+        TreeBroadcast  tree_broadcast  = 1;
+        ChangesBatch   changes_batch   = 2;
+        ChangesRequest changes_request = 3;
     }
 }
 
-message TreeBroadcast2 {
+message TreeBroadcast {
     required bytes        src_provider_id  = 1;
     required bytes        low_provider_id  = 2;
     required bytes        high_provider_id = 3;
@@ -34,7 +34,7 @@ message ChangesBatch {
     required bytes  docs       = 6;
 }
 
-message ChangesRequest2 {
+message ChangesRequest {
     required bytes  space_id          = 1;
     required uint64 since             = 2;
     required uint64 until             = 3;
