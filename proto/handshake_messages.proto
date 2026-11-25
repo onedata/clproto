@@ -28,7 +28,7 @@ enum HandshakeStatus {
 
 enum SessionMode {
     NORMAL      = 1;
-    OPEN_HANDLE = 2;
+    PUBLIC_DATA = 2;
 }
 
 enum ClientType {
