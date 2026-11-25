@@ -161,11 +161,6 @@ message FileBlock {
     optional bytes storage_id = 4;
 }
 
-message ChildLink {
-    required bytes uuid = 1;
-    required bytes name = 2;
-}
-
 message FileRenamedEntry {
     required bytes old_uuid = 1;
     required bytes new_uuid = 2;

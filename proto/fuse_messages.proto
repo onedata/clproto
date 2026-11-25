@@ -159,36 +159,35 @@ message FileRequest {
     oneof file_request { // list of all FUSE client file requests
         GetFileAttr get_file_attr = 2;
         GetChildAttr get_child_attr = 3;
-        GetFileChildren get_file_children = 4;
-        CreateDir create_dir = 5;
-        DeleteFile delete_file = 6;
-        UpdateTimes update_times = 7;
-        ChangeMode change_mode = 8;
-        Rename rename = 9;
-        CreateFile create_file = 10;
-        MakeFile make_file = 11;
-        OpenFile open_file = 12;
-        GetFileLocation get_file_location = 13;
-        Release release = 14;
-        Truncate truncate = 15;
-        SynchronizeBlock synchronize_block = 16;
-        SynchronizeBlockAndComputeChecksum synchronize_block_and_compute_checksum = 17;
-        GetXattr get_xattr = 18;
-        SetXattr set_xattr = 19;
-        RemoveXattr remove_xattr = 20;
-        ListXattr list_xattr = 21;
-        FSync fsync = 22;
-        GetFileChildrenAttrs get_file_children_attrs = 23;
-        StorageFileCreated storage_file_created = 24;
-        BlockSynchronizationRequest block_synchronization_request = 25;
-        MakeLink make_link = 26;
-        MakeSymlink make_symlink = 27;
-        ReadSymlink read_symlink = 28;
-        GetFileAttrByPath get_file_attr_by_path = 29;
-        CreatePath create_path = 30;
-        ReportFileWritten file_written_range = 31;
-        ReportFileRead file_read_range = 32;
-        ListFilesRecursively list_files_recursively = 33;
+        CreateDir create_dir = 4;
+        DeleteFile delete_file = 5;
+        UpdateTimes update_times = 6;
+        ChangeMode change_mode = 7;
+        Rename rename = 8;
+        CreateFile create_file = 9;
+        MakeFile make_file = 10;
+        OpenFile open_file = 11;
+        GetFileLocation get_file_location = 12;
+        Release release = 13;
+        Truncate truncate = 14;
+        SynchronizeBlock synchronize_block = 15;
+        SynchronizeBlockAndComputeChecksum synchronize_block_and_compute_checksum = 16;
+        GetXattr get_xattr = 17;
+        SetXattr set_xattr = 18;
+        RemoveXattr remove_xattr = 19;
+        ListXattr list_xattr = 20;
+        FSync fsync = 21;
+        GetFileChildrenAttrs get_file_children_attrs = 22;
+        StorageFileCreated storage_file_created = 23;
+        BlockSynchronizationRequest block_synchronization_request = 24;
+        MakeLink make_link = 25;
+        MakeSymlink make_symlink = 26;
+        ReadSymlink read_symlink = 27;
+        GetFileAttrByPath get_file_attr_by_path = 28;
+        CreatePath create_path = 29;
+        ReportFileWritten file_written_range = 30;
+        ReportFileRead file_read_range = 31;
+        ListFilesRecursively list_files_recursively = 32;
     }
 }
 
@@ -203,13 +202,6 @@ message GetChildAttr {
     optional bool include_replication_status = 2;
     optional bool include_link_count = 3;
     repeated bytes xattrs = 4;
-}
-
-message GetFileChildren {
-    required int32 offset = 1;
-    required int32 size = 2;
-    optional bytes index_token = 3;
-    optional bytes index_startid = 4;
 }
 
 message GetFileChildrenAttrs {
@@ -341,26 +333,25 @@ message FuseResponse {
 
     oneof fuse_response { // list of all FUSE client responses
         FileAttr file_attr = 2;
-        FileChildren file_children = 3;
-        FileLocation file_location = 4;
-        HelperParams helper_params = 5;
-        StorageTestFile storage_test_file = 6;
-        Dir dir = 7;
-        SyncResponse sync_response = 8;
-        FileRenamed file_renamed = 9;
-        FileCreated file_created = 10;
-        FileOpened file_opened = 11;
-        Uuid uuid = 12;
-        Xattr xattr = 13;
-        XattrList xattr_list = 14;
-        FileChildrenAttrs file_children_attrs = 15;
-        FileLocationChanged file_location_changed = 16;
-        FSStats fs_stats = 17;
-        Symlink symlink = 18;
-        MultipartParts multipart_parts = 19;
-        MultipartUpload multipart_upload = 20;
-        MultipartUploads multipart_uploads = 21;
-        FileList files_list = 22;
+        FileLocation file_location = 3;
+        HelperParams helper_params = 4;
+        StorageTestFile storage_test_file = 5;
+        Dir dir = 6;
+        SyncResponse sync_response = 7;
+        FileRenamed file_renamed = 8;
+        FileCreated file_created = 9;
+        FileOpened file_opened = 10;
+        Uuid uuid = 11;
+        Xattr xattr = 12;
+        XattrList xattr_list = 13;
+        FileChildrenAttrs file_children_attrs = 14;
+        FileLocationChanged file_location_changed = 15;
+        FSStats fs_stats = 16;
+        Symlink symlink = 17;
+        MultipartParts multipart_parts = 18;
+        MultipartUpload multipart_upload = 19;
+        MultipartUploads multipart_uploads = 20;
+        FileList files_list = 21;
     }
 }
 
@@ -383,12 +374,6 @@ message FileAttr {
     optional uint32 nlink = 16;
     required bytes index = 17;
     repeated Xattr xattrs = 18;
-}
-
-message FileChildren {
-    repeated ChildLink child_links = 1;
-    optional bytes index_token = 2;
-    optional bool is_last = 3;
 }
 
 message FileChildrenAttrs {
