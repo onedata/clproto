@@ -178,16 +178,15 @@ message FileRequest {
         ListXattr list_xattr = 20;
         FSync fsync = 21;
         GetFileChildrenAttrs get_file_children_attrs = 22;
-        StorageFileCreated storage_file_created = 23;
-        BlockSynchronizationRequest block_synchronization_request = 24;
-        MakeLink make_link = 25;
-        MakeSymlink make_symlink = 26;
-        ReadSymlink read_symlink = 27;
-        GetFileAttrByPath get_file_attr_by_path = 28;
-        CreatePath create_path = 29;
-        ReportFileWritten file_written_range = 30;
-        ReportFileRead file_read_range = 31;
-        ListFilesRecursively list_files_recursively = 32;
+        BlockSynchronizationRequest block_synchronization_request = 23;
+        MakeLink make_link = 24;
+        MakeSymlink make_symlink = 25;
+        ReadSymlink read_symlink = 26;
+        GetFileAttrByPath get_file_attr_by_path = 27;
+        CreatePath create_path = 28;
+        ReportFileWritten file_written_range = 29;
+        ReportFileRead file_read_range = 30;
+        ListFilesRecursively list_files_recursively = 31;
     }
 }
 
@@ -309,9 +308,6 @@ message ListXattr {
 message FSync {
     optional bool data_only = 1;
     optional bytes handle_id = 2;
-}
-
-message StorageFileCreated {
 }
 
 message MakeLink {
