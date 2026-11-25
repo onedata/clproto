@@ -1,7 +1,7 @@
 /**
  * Communication protocol between FUSE client and the server.
  * @author Krzysztof Trzepla
- * @copyright (C) 2015 ACK CYFRONET AGH
+ * @copyright (C) 2015 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -180,16 +180,15 @@ message FileRequest {
         FSync fsync = 22;
         GetFileChildrenAttrs get_file_children_attrs = 23;
         StorageFileCreated storage_file_created = 24;
-        OpenFileWithExtendedInfo open_file_with_extended_info = 25;
-        BlockSynchronizationRequest block_synchronization_request = 26;
-        MakeLink make_link = 27;
-        MakeSymlink make_symlink = 28;
-        ReadSymlink read_symlink = 29;
-        GetFileAttrByPath get_file_attr_by_path = 30;
-        CreatePath create_path = 31;
-        ReportFileWritten file_written_range = 32;
-        ReportFileRead file_read_range = 33;
-        ListFilesRecursively list_files_recursively = 34;
+        BlockSynchronizationRequest block_synchronization_request = 25;
+        MakeLink make_link = 26;
+        MakeSymlink make_symlink = 27;
+        ReadSymlink read_symlink = 28;
+        GetFileAttrByPath get_file_attr_by_path = 29;
+        CreatePath create_path = 30;
+        ReportFileWritten file_written_range = 31;
+        ReportFileRead file_read_range = 32;
+        ListFilesRecursively list_files_recursively = 33;
     }
 }
 
@@ -258,10 +257,6 @@ message MakeFile {
 }
 
 message OpenFile {
-    required OpenFlag flag = 1;
-}
-
-message OpenFileWithExtendedInfo {
     required OpenFlag flag = 1;
 }
 
@@ -360,13 +355,12 @@ message FuseResponse {
         XattrList xattr_list = 14;
         FileChildrenAttrs file_children_attrs = 15;
         FileLocationChanged file_location_changed = 16;
-        FileOpenedExtended file_opened_extended = 17;
-        FSStats fs_stats = 18;
-        Symlink symlink = 19;
-        MultipartParts multipart_parts = 20;
-        MultipartUpload multipart_upload = 21;
-        MultipartUploads multipart_uploads = 22;
-        FileList files_list = 23;
+        FSStats fs_stats = 17;
+        Symlink symlink = 18;
+        MultipartParts multipart_parts = 19;
+        MultipartUpload multipart_upload = 20;
+        MultipartUploads multipart_uploads = 21;
+        FileList files_list = 22;
     }
 }
 
@@ -427,13 +421,6 @@ message FileCreated {
 
 message FileOpened {
     required bytes handle_id = 1;
-}
-
-message FileOpenedExtended {
-    required bytes handle_id = 1;
-    required bytes provider_id = 2;
-    required bytes file_id = 3;
-    required bytes storage_id = 4;
 }
 
 message HelperArg {
