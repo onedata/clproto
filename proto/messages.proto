@@ -49,31 +49,30 @@ message ClientMessage {
         Events                      events                         = 11;
         Subscription                subscription                   = 12;
         SubscriptionCancellation    subscription_cancellation      = 13;
-        FlushEvents                 flush_events                   = 14;
 
         // diagnostic_messages.proto
-        Ping                        ping                           = 15;
-        GetProtocolVersion          get_protocol_version           = 16;
-        GetConfiguration            get_configuration              = 17;
+        Ping                        ping                           = 14;
+        GetProtocolVersion          get_protocol_version           = 15;
+        GetConfiguration            get_configuration              = 16;
 
         // fuse_messages.proto
-        FuseRequest                 fuse_request                   = 18;
+        FuseRequest                 fuse_request                   = 17;
 
         // proxyio_messages.proto
-        ProxyIORequest              proxyio_request                = 19;
+        ProxyIORequest              proxyio_request                = 18;
 
         // dbsync_messages.proto
-        DBSyncMessage               dbsync_message                 = 20;
+        DBSyncMessage               dbsync_message                 = 19;
 
         // remote_driver_messages.proto
-        GetRemoteDocument           get_remote_document            = 21;
+        GetRemoteDocument           get_remote_document            = 20;
 
         // rtransfer_messages.proto
-        GenerateRTransferConnSecret generate_rtransfer_conn_secret = 22;
-        CloseSession                close_session                  = 23;
+        GenerateRTransferConnSecret generate_rtransfer_conn_secret = 21;
+        CloseSession                close_session                  = 22;
 
         // provider_rpc_messages.proto
-        ProviderRpcCall             provider_rpc_call              = 24;
+        ProviderRpcCall             provider_rpc_call              = 23;
     }
 }
 
