@@ -34,7 +34,7 @@ message ClientMessage {
         // handshake_messages.proto
         ClientHandshakeRequest   client_handshake_request          = 3;
         ProviderHandshakeRequest provider_handshake_request        = 4;
-        Macaroon                 macaroon                          = 5;
+        AccessToken              access_token                      = 5;
 
         // common_messages.proto
         Status                      status                         = 6;
