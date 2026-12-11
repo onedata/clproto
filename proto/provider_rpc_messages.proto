@@ -1,7 +1,7 @@
 /**
  * Messages used in rpc communication between providers.
  * @author Michal Stanisz
- * @copyright (C) 2022 ACK CYFRONET AGH
+ * @copyright (C) 2022 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -16,12 +16,11 @@ import "time_series_messages.proto";
 message ProviderRpcCall {
     required bytes file_guid = 1;
     oneof operation {
-        ProviderCurrentDirSizeStatsBrowseRequest provider_current_dir_size_stats_browse_request  = 2;
-        ProviderHistoricalDirSizeStatsBrowseRequest provider_historical_dir_size_stats_browse_request  = 3;
-        ProviderRegDistributionGetRequest provider_reg_distribution_get_request = 4;
-        ProviderRegStorageLocationsGetRequest provider_reg_storage_locations_get_request = 5;
-        ProviderQosStatusGetRequest provider_qos_status_get_request = 6;
-        ProviderDirDistributionGetRequest provider_dir_distribution_get_request = 7;
+        ProviderHistoricalDirSizeStatsBrowseRequest provider_historical_dir_size_stats_browse_request  = 2;
+        ProviderRegDistributionGetRequest provider_reg_distribution_get_request = 3;
+        ProviderRegStorageLocationsGetRequest provider_reg_storage_locations_get_request = 4;
+        ProviderQosStatusGetRequest provider_qos_status_get_request = 5;
+        ProviderDirDistributionGetRequest provider_dir_distribution_get_request = 6;
     }
 }
 
@@ -61,13 +60,12 @@ message ProviderRpcResponse {
     required Status status = 1;
     oneof result {
         bytes error_json = 2;
-        ProviderCurrentDirSizeStatsBrowseResult provider_current_dir_size_stats_browse_result = 3;
-        TimeSeriesLayoutGetResult time_series_layout_get_result = 4;
-        TimeSeriesSliceGetResult time_series_slice_get_result = 5;
-        ProviderRegDistributionGetResult provider_reg_distribution_get_result = 6;
-        ProviderRegStorageLocationsResult provider_reg_storage_locations_result = 7;
-        ProviderQosStatusGetResult provider_qos_status_get_result = 8;
-        ProviderDirDistributionGetResult provider_dir_distribution_get_result = 9;
+        TimeSeriesLayoutGetResult time_series_layout_get_result = 3;
+        TimeSeriesSliceGetResult time_series_slice_get_result = 4;
+        ProviderRegDistributionGetResult provider_reg_distribution_get_result = 5;
+        ProviderRegStorageLocationsResult provider_reg_storage_locations_result = 6;
+        ProviderQosStatusGetResult provider_qos_status_get_result = 7;
+        ProviderDirDistributionGetResult provider_dir_distribution_get_result = 8;
     }
 }
 
@@ -83,7 +81,7 @@ message StorageRegDistributionGetResult {
 }
 
 message ProviderRegDistributionGetResult {
-    required uint64 logical_size = 1;
+    required uint64 virtual_size = 1;
     repeated StorageRegDistributionGetResult distribution_per_storage = 2;
 }
 

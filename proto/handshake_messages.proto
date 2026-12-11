@@ -1,7 +1,7 @@
 /**
  * Communication protocol used to obtain client session.
  * @author Tomasz Lichon
- * @copyright (C) 2015 ACK CYFRONET AGH
+ * @copyright (C) 2015 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -12,15 +12,15 @@ package one.clproto;
 
 enum HandshakeStatus {
     OK                               = 1;
-    MACAROON_EXPIRED                 = 2;
-    MACAROON_NOT_FOUND               = 3;
+    TOKEN_EXPIRED                    = 2;
+    TOKEN_NOT_FOUND                  = 3;
     INVALID_METHOD                   = 4;
     ROOT_RESOURCE_NOT_FOUND          = 5;
     INVALID_PROVIDER                 = 6;
     BAD_SIGNATURE_FOR_MACAROON       = 7;
     FAILED_TO_DESCRYPT_CAVEAT        = 8;
     NO_DISCHARGE_MACAROON_FOR_CAVEAT = 9;
-    INVALID_MACAROON                 = 10;
+    INVALID_TOKEN                    = 10;
     INVALID_NONCE                    = 11;
     INCOMPATIBLE_VERSION             = 12;
     INTERNAL_SERVER_ERROR            = 13;
@@ -28,7 +28,7 @@ enum HandshakeStatus {
 
 enum SessionMode {
     NORMAL      = 1;
-    OPEN_HANDLE = 2;
+    PUBLIC_DATA = 2;
 }
 
 enum ClientType {
@@ -39,13 +39,17 @@ enum ClientType {
 
 message ClientHandshakeRequest {
     optional bytes session_id                              = 1;
-    optional Macaroon macaroon                             = 2;
+    optional AccessToken access_token                      = 2;
     required bytes version                                 = 3;
-    repeated bytes compatible_oneprovider_versions         = 4;
     required SessionMode session_mode                      = 5;
     optional ClientType client_type                        = 6; // default ONECLIENT
     repeated ClientOption client_options                   = 7;
     repeated ClientSystemProperty client_system_properties = 8;
+
+    // The numbers of this message never move, so that a client of any
+    // version is decoded far enough to be refused by its version.
+    reserved 4;
+    reserved "compatible_oneprovider_versions";
 }
 
 message ProviderHandshakeRequest {
@@ -57,9 +61,8 @@ message HandshakeResponse {
     required HandshakeStatus status = 1;
 }
 
-message Macaroon {
-    required bytes macaroon        = 1;
-    repeated bytes disch_macaroons = 2;
+message AccessToken {
+    required bytes access_token = 1;
 }
 
 message ClientOption {

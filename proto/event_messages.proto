@@ -1,7 +1,7 @@
 /**
  * Communication protocol between Event Managers.
  * @author Krzysztof Trzepla
- * @copyright (C) 2015 ACK CYFRONET AGH
+ * @copyright (C) 2015 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -14,12 +14,6 @@ import "fuse_messages.proto";
 
 message Events {
     repeated Event events = 1;
-}
-
-message FlushEvents {
-    required bytes  provider_id          = 1;
-    required bytes  context              = 2;
-    required sint64 subscription_id      = 3;
 }
 
 // Generic event message

@@ -151,7 +151,10 @@ message Status {
     }
 
     required Code  code        = 1; // exit code
-    optional bytes description = 2; // optional error description
+    // The error as JSON, which Oneprovider sets whenever the code isn't ok:
+    // the error that failed the request or, when there is only the code, the
+    // POSIX error of that code. The error's own errno may differ from the code.
+    optional bytes description = 2;
 }
 
 message FileBlock {
@@ -159,11 +162,6 @@ message FileBlock {
     required uint64 size   = 2;
     optional bytes file_id = 3;
     optional bytes storage_id = 4;
-}
-
-message ChildLink {
-    required bytes uuid = 1;
-    required bytes name = 2;
 }
 
 message FileRenamedEntry {
@@ -175,11 +173,6 @@ message FileRenamedEntry {
 
 message Dir {
     required bytes uuid = 1;
-}
-
-message IpAndPort {
-    required bytes ip = 1; // string representation of ip address
-    required uint32 port = 2;
 }
 
 enum OpenFlag {

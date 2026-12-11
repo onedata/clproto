@@ -1,7 +1,7 @@
 /**
- * Diagnostic messages used to check connection, and get protocol version.
+ * Diagnostic messages used to check connection.
  * @author Tomasz Lichon
- * @copyright (C) 2015 ACK CYFRONET AGH
+ * @copyright (C) 2015 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -17,14 +17,6 @@ message Ping {
 
 message Pong {
     optional bytes data = 1;
-}
-
-message GetProtocolVersion {
-}
-
-message ProtocolVersion {
-    required uint32 major = 1;
-    required uint32 minor = 2;
 }
 
 message GetConfiguration {
